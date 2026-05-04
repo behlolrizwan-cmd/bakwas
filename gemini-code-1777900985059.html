@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>behlolizwan | Aesthetic Hub</title>
+    <style>
+        /* --- CSS STYLING --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Animated Aesthetic Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460, #533483);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Header Section */
+        header {
+            margin-top: 50px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 3rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: -webkit-linear-gradient(#fff, #a29bfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .channel-link {
+            color: #a29bfe;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .channel-link:hover {
+            text-shadow: 0 0 10px #a29bfe;
+        }
+
+        /* Video Container */
+        .video-section {
+            display: flex;
+            gap: 30px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            width: 450px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            border-color: #a29bfe;
+        }
+
+        .video-card iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+        }
+
+        .video-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 40px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background"></div>
+
+    <header>
+        <h1>behlolizwan</h1>
+        <a href="https://www.youtube.com/@BehlolJutt-c8f" class="channel-link" target="_blank">@BehlolJutt-c8f</a>
+    </header>
+
+    <div class="video-section" id="videoContainer">
+        <!-- Videos will be injected here by JavaScript -->
+    </div>
+
+    <footer>
+        &copy; 2026 behlolizwan. Aesthetic Visuals Experience.
+    </footer>
+
+    <script>
+        /* --- JAVASCRIPT --- */
+        
+        // Array holding your first two video IDs
+        // Note: You can replace these IDs with your specific video IDs from YouTube
+        const videoData = [
+            { id: "dQw4w9WgXcQ", title: "Latest Upload" }, 
+            { id: "3JZ_D3ELwOQ", title: "Featured Content" }
+        ];
+
+        const container = document.getElementById('videoContainer');
+
+        function loadVideos() {
+            videoData.forEach(video => {
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                
+                card.innerHTML = `
+                    <iframe 
+                        src="https://www.youtube.com/embed/${video.id}" 
+                        title="${video.title}" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                    <div class="video-info">
+                        <h3>${video.title}</h3>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize the page content
+        window.onload = loadVideos;
+    </script>
+</body>
+</html>
